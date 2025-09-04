@@ -31,7 +31,7 @@ import javax.annotation.ParametersAreNonnullByDefault;
 @ParametersAreNonnullByDefault
 public class NetworkSwitchMachine extends DataBankMachine implements IOpticalComputationProvider {
 
-    public static final int EUT_PER_HATCH = GTValues.VA[GTValues.IV];
+    public static final long EUT_PER_HATCH = GTValues.VA[GTValues.IV];
 
     private final MultipleComputationHandler computationHandler = new MultipleComputationHandler(this);
 
@@ -40,7 +40,7 @@ public class NetworkSwitchMachine extends DataBankMachine implements IOpticalCom
     }
 
     @Override
-    protected int calculateEnergyUsage() {
+    protected long calculateEnergyUsage() {
         int receivers = 0;
         int transmitters = 0;
         for (var part : this.getParts()) {
@@ -93,7 +93,7 @@ public class NetworkSwitchMachine extends DataBankMachine implements IOpticalCom
     }
 
     @Override
-    public int getEnergyUsage() {
+    public long getEnergyUsage() {
         return isFormed() ? computationHandler.getEUt() : 0;
     }
 
@@ -150,7 +150,7 @@ public class NetworkSwitchMachine extends DataBankMachine implements IOpticalCom
 
         /** The EU/t cost of this Network Switch given the attached providers and transmitters. */
         @Getter(value = AccessLevel.PRIVATE)
-        private int EUt;
+        private long EUt;
 
         private boolean tickSaturated;
         private long timerCWUt = -1;

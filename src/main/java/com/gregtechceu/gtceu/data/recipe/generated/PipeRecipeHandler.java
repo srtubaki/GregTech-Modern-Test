@@ -292,7 +292,7 @@ public final class PipeRecipeHandler {
                 'X', new MaterialEntry(plateDouble, material));
     }
 
-    private static int getVoltageMultiplier(Material material) {
+    private static long getVoltageMultiplier(Material material) {
         return material.getBlastTemperature() >= 2800 ? VA[LV] : VA[ULV];
     }
 }

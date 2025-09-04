@@ -81,7 +81,7 @@ public class AlloyBlastRecipeProducer {
         builder.duration(duration);
 
         // apply the EUt override
-        int EUt = property.getEUtOverride();
+        long EUt = property.getEUtOverride();
         if (EUt < 0) EUt = GTValues.VA[GTValues.MV];
         builder.EUt(EUt);
 

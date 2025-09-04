@@ -185,7 +185,7 @@ public final class MaterialRecipeHandler {
         if (duration <= 0) {
             duration = Math.max(1, (int) (material.getMass() * blastTemp / 50L));
         }
-        int EUt = property.getEUtOverride();
+        long EUt = property.getEUtOverride();
         if (EUt <= 0) EUt = VA[MV];
 
         GTRecipeBuilder blastBuilder = BLAST_RECIPES.recipeBuilder("blast_" + material.getName())
@@ -217,7 +217,7 @@ public final class MaterialRecipeHandler {
 
         // Add Vacuum Freezer recipe if required.
         if (ingotHot.doGenerateItem(material)) {
-            int vacuumEUt = property.getVacuumEUtOverride() != -1 ? property.getVacuumEUtOverride() : VA[MV];
+            long vacuumEUt = property.getVacuumEUtOverride() != -1 ? property.getVacuumEUtOverride() : VA[MV];
             int vacuumDuration = property.getVacuumDurationOverride() != -1 ? property.getVacuumDurationOverride() :
                     (int) material.getMass() * 3;
             if (blastTemp < 5000) {
@@ -399,7 +399,7 @@ public final class MaterialRecipeHandler {
                 }
             }
 
-            int voltageMultiplier = getVoltageMultiplier(material);
+            long voltageMultiplier = getVoltageMultiplier(material);
             if (!ChemicalHelper.get(plate, material).isEmpty()) {
                 EXTRUDER_RECIPES.recipeBuilder("extrude_" + material.getName() + "_to_plate")
                         .inputItems(ingot, material)
@@ -626,7 +626,7 @@ public final class MaterialRecipeHandler {
             }
 
             if (material.hasProperty(PropertyKey.INGOT)) {
-                int voltageMultiplier = getVoltageMultiplier(material);
+                long voltageMultiplier = getVoltageMultiplier(material);
                 EXTRUDER_RECIPES.recipeBuilder("extrude_" + material.getName() + "_ingot_to_block")
                         .inputItems(ingot, material, (int) (materialAmount / M))
                         .notConsumable(GTItems.SHAPE_EXTRUDER_BLOCK)
@@ -678,7 +678,7 @@ public final class MaterialRecipeHandler {
         }
     }
 
-    private static int getVoltageMultiplier(Material material) {
+    private static long getVoltageMultiplier(Material material) {
         return material.getBlastTemperature() >= 2800 ? VA[LV] : VA[ULV];
     }
 }

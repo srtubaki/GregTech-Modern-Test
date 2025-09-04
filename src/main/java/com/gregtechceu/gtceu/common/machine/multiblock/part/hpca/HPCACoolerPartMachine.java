@@ -31,7 +31,7 @@ public class HPCACoolerPartMachine extends HPCAComponentPartMachine implements I
     }
 
     @Override
-    public int getUpkeepEUt() {
+    public long getUpkeepEUt() {
         return advanced ? GTValues.VA[GTValues.IV] : 0;
     }
 

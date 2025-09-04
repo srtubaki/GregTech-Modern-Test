@@ -36,12 +36,12 @@ public class HPCAComputationPartMachine extends HPCAComponentPartMachine impleme
     }
 
     @Override
-    public int getUpkeepEUt() {
+    public long getUpkeepEUt() {
         return GTValues.VA[advanced ? GTValues.IV : GTValues.EV];
     }
 
     @Override
-    public int getMaxEUt() {
+    public long getMaxEUt() {
         return GTValues.VA[advanced ? GTValues.ZPM : GTValues.LuV];
     }
 

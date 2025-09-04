@@ -65,7 +65,7 @@ public final class PolarizingRecipeHandler {
         }
     }
 
-    private static int getVoltageMultiplier(@NotNull Material material) {
+    private static long getVoltageMultiplier(@NotNull Material material) {
         if (material == GTMaterials.Steel || material == GTMaterials.Iron) return VH[LV];
         if (material == GTMaterials.Neodymium) return VH[HV];
         if (material == GTMaterials.Samarium) return VH[IV];

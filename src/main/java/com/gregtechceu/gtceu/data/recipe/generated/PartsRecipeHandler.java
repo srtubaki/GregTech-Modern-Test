@@ -197,7 +197,7 @@ public final class PartsRecipeHandler {
                 material.hasFlag(IS_MAGNETIC) && material.hasProperty(PropertyKey.INGOT) ?
                         material.getProperty(PropertyKey.INGOT).getMacerateInto() : material);
         if (!isSmall && material.hasProperty(PropertyKey.INGOT)) {
-            int voltageMultiplier = getVoltageMultiplier(material);
+            long voltageMultiplier = getVoltageMultiplier(material);
             EXTRUDER_RECIPES.recipeBuilder("extrude_" + material.getName() + "_ingot_to_gear")
                     .inputItems(ingot, material, 4)
                     .notConsumable(GTItems.SHAPE_EXTRUDER_GEAR)
@@ -627,7 +627,7 @@ public final class PartsRecipeHandler {
                 .save(provider);
     }
 
-    private static int getVoltageMultiplier(@NotNull Material material) {
+    private static long getVoltageMultiplier(@NotNull Material material) {
         return material.getBlastTemperature() > 2800 ? VA[LV] : VA[ULV];
     }
 }

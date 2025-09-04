@@ -96,7 +96,7 @@ public abstract class ResearchRecipeBuilder<T extends ResearchRecipeBuilder<T>> 
     public static class ScannerRecipeBuilder extends ResearchRecipeBuilder<ScannerRecipeBuilder> {
 
         public static final int DEFAULT_SCANNER_DURATION = 1200; // 60 secs
-        public static final int DEFAULT_SCANNER_EUT = GTValues.VA[GTValues.HV];
+        public static final long DEFAULT_SCANNER_EUT = GTValues.VA[GTValues.HV];
 
         private int duration;
 
@@ -123,7 +123,7 @@ public abstract class ResearchRecipeBuilder<T extends ResearchRecipeBuilder<T>> 
     @NoArgsConstructor
     public static class StationRecipeBuilder extends ResearchRecipeBuilder<StationRecipeBuilder> {
 
-        public static final int DEFAULT_STATION_EUT = GTValues.VA[GTValues.LuV];
+        public static final long DEFAULT_STATION_EUT = GTValues.VA[GTValues.LuV];
         // By default, the total CWU needed will be 200 seconds if exactly enough CWU/t is provided.
         // Providing more CWU/t will allow it to take less time.
         public static final int DEFAULT_STATION_TOTAL_CWUT = 4000;

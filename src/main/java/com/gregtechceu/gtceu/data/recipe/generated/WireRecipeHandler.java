@@ -229,7 +229,7 @@ public final class WireRecipeHandler {
                 .save(provider);
     }
 
-    private static int getVoltageMultiplier(@NotNull Material material) {
+    private static long getVoltageMultiplier(@NotNull Material material) {
         return material.getBlastTemperature() >= 2800 ? VA[LV] : VA[ULV];
     }
 }

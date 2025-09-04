@@ -203,7 +203,7 @@ public final class ToolRecipeHandler {
             return;
         }
 
-        final int voltageMultiplier = material.getBlastTemperature() > 2800 ? GTValues.VA[GTValues.LV] :
+        final long voltageMultiplier = material.getBlastTemperature() > 2800 ? GTValues.VA[GTValues.LV] :
                 GTValues.VA[GTValues.ULV];
         TagPrefix toolPrefix;
 

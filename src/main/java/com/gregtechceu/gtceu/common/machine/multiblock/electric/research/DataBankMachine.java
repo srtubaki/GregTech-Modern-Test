@@ -39,14 +39,14 @@ import javax.annotation.ParametersAreNonnullByDefault;
 public class DataBankMachine extends WorkableElectricMultiblockMachine
                              implements IFancyUIMachine, IDisplayUIMachine, IControllable {
 
-    public static final int EUT_PER_HATCH = GTValues.VA[GTValues.EV];
-    public static final int EUT_PER_HATCH_CHAINED = GTValues.VA[GTValues.LuV];
+    public static final long EUT_PER_HATCH = GTValues.VA[GTValues.EV];
+    public static final long EUT_PER_HATCH_CHAINED = GTValues.VA[GTValues.LuV];
 
     private IMaintenanceMachine maintenance;
     private IEnergyContainer energyContainer;
 
     @Getter
-    private int energyUsage = 0;
+    private long energyUsage = 0;
 
     @Nullable
     protected TickableSubscription tickSubs;
@@ -90,7 +90,7 @@ public class DataBankMachine extends WorkableElectricMultiblockMachine
         }
     }
 
-    protected int calculateEnergyUsage() {
+    protected long calculateEnergyUsage() {
         int receivers = 0;
         int transmitters = 0;
         int regulars = 0;
@@ -108,7 +108,7 @@ public class DataBankMachine extends WorkableElectricMultiblockMachine
         }
 
         int dataHatches = receivers + transmitters + regulars;
-        int eutPerHatch = receivers > 0 ? EUT_PER_HATCH_CHAINED : EUT_PER_HATCH;
+        long eutPerHatch = receivers > 0 ? EUT_PER_HATCH_CHAINED : EUT_PER_HATCH;
         return eutPerHatch * dataHatches;
     }
 
@@ -146,7 +146,7 @@ public class DataBankMachine extends WorkableElectricMultiblockMachine
     }
 
     public void tick() {
-        int energyToConsume = this.getEnergyUsage();
+        long energyToConsume = this.getEnergyUsage();
         boolean hasMaintenance = ConfigHolder.INSTANCE.machines.enableMaintenance && this.maintenance != null;
         if (hasMaintenance) {
             // 10% more energy per maintenance problem

@@ -28,7 +28,7 @@ public class HPCAEmptyPartMachine extends HPCAComponentPartMachine {
     }
 
     @Override
-    public int getUpkeepEUt() {
+    public long getUpkeepEUt() {
         return 0;
     }
 

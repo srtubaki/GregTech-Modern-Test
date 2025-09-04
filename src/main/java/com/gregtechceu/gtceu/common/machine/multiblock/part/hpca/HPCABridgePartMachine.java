@@ -34,7 +34,7 @@ public class HPCABridgePartMachine extends HPCAComponentPartMachine {
     }
 
     @Override
-    public int getUpkeepEUt() {
+    public long getUpkeepEUt() {
         return GTValues.VA[GTValues.IV];
     }
 
