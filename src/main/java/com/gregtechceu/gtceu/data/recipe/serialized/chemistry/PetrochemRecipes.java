@@ -454,7 +454,7 @@ public class PetrochemRecipes {
                 .inputFluids(raw.getFluid(1000))
                 .inputFluids(Steam.getFluid(1000))
                 .outputFluids(steamCracked.getFluid(500))
-                .duration(160).duration(VA[LV]).save(provider);
+                .duration(160).EUt(VA[LV]).save(provider);
     }
 
     private static void moderatelyCrack(Consumer<FinishedRecipe> provider, Material raw, Material hydroCracked,
