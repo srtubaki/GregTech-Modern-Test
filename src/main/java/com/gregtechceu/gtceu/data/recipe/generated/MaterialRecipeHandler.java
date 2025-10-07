@@ -325,7 +325,7 @@ public final class MaterialRecipeHandler {
                         .notConsumable(GTItems.SHAPE_EXTRUDER_ROD)
                         .outputItems(rod, magMaterial, 2)
                         .duration((int) material.getMass() * 2)
-                        .EUt(6L * getVoltageMultiplier(material))
+                        .EUt(getVoltageMultiplier(material) * STD_VOLTAGE_FACTOR * 3L / 2)
                         .save(provider);
             }
         }
@@ -385,13 +385,13 @@ public final class MaterialRecipeHandler {
                             .circuitMeta(1)
                             .inputItems(ingot, material)
                             .outputItems(plateStack)
-                            .EUt(24).duration((int) (material.getMass()))
+                            .EUt(VHA[LV] * 3 / 2).duration((int) (material.getMass()))
                             .save(provider);
 
                     FORGE_HAMMER_RECIPES.recipeBuilder("hammer_" + material.getName() + "_to_plate")
                             .inputItems(ingot, material, 3)
                             .outputItems(plateStack.copyWithCount(2))
-                            .EUt(16).duration((int) material.getMass())
+                            .EUt(VHA[LV]).duration((int) material.getMass())
                             .save(provider);
 
                     VanillaRecipeHelper.addShapedRecipe(provider, String.format("plate_%s", material.getName()),

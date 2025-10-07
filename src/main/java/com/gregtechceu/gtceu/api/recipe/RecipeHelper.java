@@ -1,6 +1,7 @@
 package com.gregtechceu.gtceu.api.recipe;
 
 import com.gregtechceu.gtceu.GTCEu;
+import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.capability.recipe.*;
 import com.gregtechceu.gtceu.api.machine.trait.RecipeHandlerGroup;
 import com.gregtechceu.gtceu.api.machine.trait.RecipeHandlerGroupColor;
@@ -61,7 +62,7 @@ public class RecipeHelper {
         EnergyStack stack = getRealEUt(recipe);
         long EUt = stack.getTotalEU();
         if (recipe.parallels > 1) EUt /= recipe.parallels;
-        EUt >>= (recipe.ocLevel * 2);
+        EUt >>= (recipe.ocLevel * GTValues.LOG_VOLTAGE_FACTOR);
         return GTUtil.getTierByVoltage(EUt);
     }
 

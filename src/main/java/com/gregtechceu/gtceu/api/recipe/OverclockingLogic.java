@@ -25,17 +25,18 @@ public interface OverclockingLogic {
 
     OCResult runOverclockingLogic(@NotNull OCParams ocParams, long maxVoltage);
 
-    double STD_VOLTAGE_FACTOR = 4.0;
-    double PERFECT_HALF_VOLTAGE_FACTOR = 2.0;
+    double STD_VOLTAGE_FACTOR = GTValues.STD_VOLTAGE_FACTOR;
+    double PERFECT_HALF_VOLTAGE_FACTOR = STD_VOLTAGE_FACTOR / 2.0;
+    double LOG_VOLTAGE_FACTOR = GTValues.LOG_VOLTAGE_FACTOR;
 
-    double STD_DURATION_FACTOR = 0.5;
-    double STD_DURATION_FACTOR_INV = 2.0;
+    double STD_DURATION_FACTOR = 1.0 / GTValues.SQRT_VOLTAGE_FACTOR;
+    double STD_DURATION_FACTOR_INV = GTValues.SQRT_VOLTAGE_FACTOR;
 
-    double PERFECT_DURATION_FACTOR = 0.25;
-    double PERFECT_DURATION_FACTOR_INV = 4.0;
+    double PERFECT_DURATION_FACTOR = 1.0 / STD_VOLTAGE_FACTOR;
+    double PERFECT_DURATION_FACTOR_INV = STD_VOLTAGE_FACTOR;
 
-    double PERFECT_HALF_DURATION_FACTOR = 0.5;
-    double PERFECT_HALF_DURATION_FACTOR_INV = 2.0;
+    double PERFECT_HALF_DURATION_FACTOR = 1.0 / PERFECT_HALF_VOLTAGE_FACTOR;
+    double PERFECT_HALF_DURATION_FACTOR_INV = PERFECT_HALF_VOLTAGE_FACTOR;
 
     int COIL_EUT_DISCOUNT_TEMPERATURE = 900;
 
@@ -87,11 +88,11 @@ public interface OverclockingLogic {
             // If OCs <= lg, duration probably won't go below 4
             // If OCs > lg, then we could have 4^(OCs - lg) parallels
             // Note that 4^x = (2^2)^x = 2^(2x) = 1 << 2x
-            int lg = IntMath.log2(recipe.duration, RoundingMode.FLOOR) / 2;
+            int lg = (int)Math.floor(Math.log(recipe.duration) / LOG_VOLTAGE_FACTOR);
             if (lg > OCs) {
                 maxParallels = 16;
             } else {
-                int p = GTMath.saturatedCast((1L << (2 * (OCs - lg))) + 1);
+                int p = GTMath.saturatedCast((1L << ((int)LOG_VOLTAGE_FACTOR * (OCs - lg))) + 1);
                 maxParallels = ParallelLogic.getParallelAmount(machine, recipe, p);
             }
         }
@@ -297,7 +298,7 @@ public interface OverclockingLogic {
                 // Check if parallels can be multiplied without going over the maximum
                 double pFactor = perfect ? PERFECT_DURATION_FACTOR_INV : STD_DURATION_FACTOR_INV;
                 double potentialParallel = parallel * pFactor;
-                if (potentialParallel > maxParallels) break;
+                if (potentialParallel > maxParallels) break; // todo: subtick parallelが64^n単位でしか動かないため変更が必要
                 parallel = potentialParallel;
                 shouldParallel = true;
             } else {

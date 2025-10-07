@@ -217,17 +217,15 @@ public class GTUtil {
      *         tier that can handle it, {@code MAX} is returned.
      */
     public static byte getTierByVoltage(long voltage) {
-        if (voltage > Integer.MAX_VALUE) {
-            return GTValues.MAX;
-        }
         return getOCTierByVoltage(voltage);
     }
 
+    // TODO シフトを使わない形に変える
     public static byte getOCTierByVoltage(long voltage) {
         if (voltage <= GTValues.V[GTValues.ULV]) {
             return GTValues.ULV;
         }
-        return (byte) ((62 - Long.numberOfLeadingZeros(voltage - 1)) >> 1);
+        return (byte) ((60 - Long.numberOfLeadingZeros(voltage - 1)) / GTValues.LOG_VOLTAGE_FACTOR + 1);
     }
 
     /**
@@ -236,6 +234,7 @@ public class GTUtil {
      * @return the highest voltage tier with value below or equal to {@code voltage}, or
      *         {@code ULV} if there's no tier below
      */
+    // TODO シフトを使わない形に変える
     public static byte getFloorTierByVoltage(long voltage) {
         if (voltage < GTValues.V[GTValues.LV]) {
             return GTValues.ULV;
@@ -244,7 +243,7 @@ public class GTUtil {
             return GTValues.MAX_TRUE;
         }
 
-        return (byte) ((60 - Long.numberOfLeadingZeros(voltage)) >> 1);
+        return (byte) ((58 - Long.numberOfLeadingZeros(voltage)) / GTValues.LOG_VOLTAGE_FACTOR + 1);
     }
 
     /**

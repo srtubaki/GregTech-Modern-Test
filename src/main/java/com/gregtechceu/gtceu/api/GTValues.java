@@ -45,15 +45,19 @@ public class GTValues {
     /** Current time on the Client. Will always be zero on the server. */
     public static long CLIENT_TIME = 0;
 
+    public static int LOG_VOLTAGE_FACTOR = 6;
+    public static int SQRT_VOLTAGE_FACTOR = 1 << (LOG_VOLTAGE_FACTOR / 2);
+    public static int STD_VOLTAGE_FACTOR = 1 << (LOG_VOLTAGE_FACTOR);
+
     /**
      * To Generate each tiers Voltages.
      */
-    private static long[] geomSeq(long base, int len, int multiplier){
+    private static long[] geomSeq(long base, int len){
         long[] result = new long [len];
         long value = base;
         for (int i = 0; i < len; i++) {
             result[i] = value;
-            value *= multiplier;
+            value *= STD_VOLTAGE_FACTOR;
         }
         return result;
     }
@@ -61,7 +65,7 @@ public class GTValues {
     public static long[] calcVA(long[] v, double factor) {
         long[] va = new long[v.length];
         for (int i = 0; i < v.length; i++) {
-            va[i] = Math.max(1, (long) Math.round(v[i] * factor));
+            va[i] = Math.max(1, Math.round(v[i] * factor));
         }
         return va;
     }
@@ -69,12 +73,12 @@ public class GTValues {
     /**
      * The Voltage Tiers. Use this Array instead of the old named Voltage Variables
      */
-    public static final long[] V = geomSeq(256,15,16);
+    public static final long[] V = geomSeq(8,15);
 
     /**
      * The Voltage Tiers divided by 2.
      */
-    public static final long[] VH = geomSeq(128,15,16);
+    public static final long[] VH = geomSeq(4,15);
 
     /**
      * The Voltage Tiers adjusted for cable loss. Use this for recipe EU/t to avoid full-amp recipes
@@ -90,7 +94,7 @@ public class GTValues {
     /**
      * The Voltage Tiers. Use this Array instead of the old named Voltage Variables
      */
-    public static final long[] VEX = geomSeq(8,15,16);
+    public static final long[] VEX = geomSeq(8,16);
 
     public static final int ULV = 0;
     public static final int LV = 1;
